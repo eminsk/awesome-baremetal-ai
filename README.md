@@ -33,9 +33,11 @@ In **2026–2027, the paradigm has shifted**:
 | **LLM Inference** | [llama.cpp](https://github.com/ggml-org/llama.cpp) | C / C++ | ~15 MB | Fast (CPU/GPU GGUF) | Yes | AVX2, Metal, CUDA, Vulkan |
 | **1-Bit LLM** | [bitnet.cpp](https://github.com/microsoft/BitNet) | C++ | ~10 MB | Ultra-low wattage | Yes | AVX2, AVX-512, NEON |
 | **Screen Capture** | [**ScreenCapture Pro**](https://github.com/eminsk/screenvideo) | FASM / C / Py | **~190 KB** | Zero-memory pipe | Yes | Win32 x64, WASAPI, SIMD |
+| **Desktop Memory** | [**NanoRecall**](https://github.com/eminsk/nanorecall) | C99 / Py | **<200 KB** | **0.28 ms** (Exact search) | **Yes (0 cloud)** | AVX2, Win32, WinRT OCR |
 | **Speech / STT** | [whisper.cpp](https://github.com/ggerganov/whisper.cpp) | C / C++ | ~8 MB | Sub-realtime on CPU | Yes | AVX2, Metal, NEON |
 
 ---
+
 
 ## 🔍 Table of Contents
 
@@ -54,6 +56,7 @@ In **2026–2027, the paradigm has shifted**:
 Ultra-compact, low-latency vector indexers engineered for local RAG and long-term memory in autonomous agents:
 
 * [**NanoVector**](https://github.com/eminsk/nanovector) — Minimalist bare-metal vector search and episodic memory engine in **~120 KB** of pure C99 with AVX2/FMA, ARM NEON, and FASM x64 optimizations. Ingests 2.85M vecs/sec, achieves 96 µs search latency on standard CPUs, single-file `.nvec` binary persistence, in-kernel metadata filtering (`$eq`, `$in`, etc.), and 1-line drop-in LangChain integration with zero external dependencies.
+* [**NanoRecall**](https://github.com/eminsk/nanorecall) — 100% private, zero-cloud desktop memory and screen search engine in **<200 KB**. Open-source alternative to Microsoft Windows Recall running on standard CPUs with zero NPU or cloud required. Powered by NanoVector AVX2 engine.
 * [USearch](https://github.com/unum-cloud/usearch) — Single-header HNSW and Cosine distance search library in C++11, optimized for AVX-512 and ARM SVE.
 * [FAISS](https://github.com/facebookresearch/faiss) — Facebook AI Research's foundational library for dense vector clustering and approximate nearest neighbor search at massive multi-million scale.
 * [sqlite-vss](https://github.com/asg017/sqlite-vss) — SQLite extension for vector search based on Faiss, enabling SQL-driven semantic retrieval.

@@ -34,6 +34,7 @@ In **2026–2027, the paradigm has shifted**:
 | **1-Bit LLM** | [bitnet.cpp](https://github.com/microsoft/BitNet) | C++ | ~10 MB | Ultra-low wattage | Yes | AVX2, AVX-512, NEON |
 | **Screen Capture** | [**ScreenCapture Pro**](https://github.com/eminsk/screenvideo) | FASM / C / Py | **~190 KB** | Zero-memory pipe | Yes | Win32 x64, WASAPI, SIMD |
 | **Desktop Memory** | [**NanoRecall**](https://github.com/eminsk/nanorecall) | C99 / Py | **<200 KB** | **0.28 ms** (Exact search) | **Yes (0 cloud)** | AVX2, Win32, WinRT OCR |
+| **Agent JIT / Runtimes** | [**AgentJIT**](https://github.com/eminsk/agentjit) | Python / AST | **<50 KB** | **0.08 ms** (185,000x faster) | **Yes (0 deps)** | CPU, Free-Threaded (No-GIL) |
 | **Speech / STT** | [whisper.cpp](https://github.com/ggerganov/whisper.cpp) | C / C++ | ~8 MB | Sub-realtime on CPU | Yes | AVX2, Metal, NEON |
 
 ---
@@ -43,6 +44,7 @@ In **2026–2027, the paradigm has shifted**:
 
 - [Vector Search & Episodic Agent Memory](#-vector-search--episodic-agent-memory)
 - [Matrix Math & GEMM Microkernels](#-matrix-math--gemm-microkernels)
+- [AI Agent JIT & Workflow Compilers](#-ai-agent-jit--workflow-compilers)
 - [Local LLM & SLM Inference Engines](#-local-llm--slm-inference-engines)
 - [1-Bit & Ternary Quantization Engines](#-1-bit--ternary-quantization-engines)
 - [Edge Speech, Audio & Vision](#-edge-speech-audio--vision)
@@ -71,6 +73,14 @@ Bare-metal General Matrix Multiplication (GEMM) engines that eliminate BLAS disp
 * [**NanoGEMM**](https://github.com/eminsk/nanogemm) — High-performance ~100KB register-tiled GEMM microkernel in pure C and hand-crafted AVX2/FMA & ARM NEON assembly. Bypasses OpenBLAS/MKL function-call dispatch barriers, achieving up to 2.8x speedups over NumPy on small-to-medium matrices (16x16 to 128x128) essential for real-time CPU token inference and Kalman tracking.
 * [BLIS](https://github.com/flame/blis) — Modular, high-performance dense linear algebra framework designed as a modern C99 alternative to conventional BLAS.
 * [OpenBLAS](https://github.com/OpenMathLib/OpenBLAS) — Widely adopted, optimized open-source BLAS library with extensive architecture-specific assembly kernels.
+
+---
+
+## ⚡ AI Agent JIT & Workflow Compilers
+
+Just-in-time compilers that trace dynamic, stochastic multi-step AI agent trajectories and compile them into deterministic, sub-millisecond Python code with zero token consumption:
+
+* [**AgentJIT**](https://github.com/eminsk/agentjit) — Just-In-Time Compiler for AI Agent Trajectories. Compiles flaky, 30-second multi-step LLM workflows into **0.08 ms** deterministic Python code with zero token cost (185,000x speedup on warm paths). Features speculative input guards, automatic bailout / de-optimization runtime, and native support for free-threaded Python 3.13t/3.14t (No-GIL PEP 703) with zero external dependencies (`pip install agentjit`).
 
 ---
 

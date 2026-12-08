@@ -25,6 +25,7 @@ In **2026–2027, the paradigm has shifted**:
 | Category | Project | Language | Binary Footprint | Latency / Throughput | Zero External Deps? | Key Hardware Target |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | **Vector Search** | [**NanoVector**](https://github.com/eminsk/nanovector) | Pure C99 | **~120 KB** | **96 µs** (2.85M vecs/s) | **Yes (0 deps)** | AVX2+FMA, ARM NEON, FASM |
+| **Vector Search** | [YellowPhoenixOne (crown)](https://github.com/Alfredai2025/yellow_phoenix) | Rust | ~600 KB | ~0.7 ms @1.2M vecs, single-core (2-bit quantized walk + exact f32 re-rank) | 2 tiny crates (memmap2, rand) | AVX2, ARM NEON |
 | **Vector Search** | [USearch](https://github.com/unum-cloud/usearch) | C++11 | ~800 KB | ~120 µs (ANN HNSW) | Yes (Header-only) | AVX-512, NEON, SVE |
 | **Vector Search** | [FAISS](https://github.com/facebookresearch/faiss) | C++ / Python | ~25 MB+ | Variable (Large batch) | No (BLAS / OpenMP) | AVX2, CUDA |
 | **Vector Search** | [sqlite-vss](https://github.com/asg017/sqlite-vss) | C / C++ | ~2.5 MB | ~350 µs | Depends on SQLite | CPU |
@@ -58,6 +59,7 @@ In **2026–2027, the paradigm has shifted**:
 Ultra-compact, low-latency vector indexers engineered for local RAG and long-term memory in autonomous agents:
 
 * [**NanoVector**](https://github.com/eminsk/nanovector) — Minimalist bare-metal vector search and episodic memory engine in **~120 KB** of pure C99 with AVX2/FMA, ARM NEON, and FASM x64 optimizations. Ingests 2.85M vecs/sec, achieves 96 µs search latency on standard CPUs, single-file `.nvec` binary persistence, in-kernel metadata filtering (`$eq`, `$in`, etc.), and 1-line drop-in LangChain integration with zero external dependencies.
+* [**YellowPhoenixOne (crown)**](https://github.com/Alfredai2025/yellow_phoenix) — Single-core graph-ANN engine in Rust: a 2-bit-per-dimension quantized Vamana-class walk with **exact f32 re-ranking of every candidate pool — each returned answer carries a deterministic exactness certificate** (no other listed engine does this). Champion recipe (h2+SSG select/prune, pinned in CHAMPION_RECIPE.md) reaches 0.95+ recall@100 at 1.19M vectors in ~0.7 ms/query on one core; entered to the VIBE benchmark. Apache-2.0; builds with no passphrase.
 * [**NanoRecall**](https://github.com/eminsk/nanorecall) — 100% private, zero-cloud desktop memory and screen search engine in **<200 KB**. Open-source alternative to Microsoft Windows Recall running on standard CPUs with zero NPU or cloud required. Powered by NanoVector AVX2 engine.
 * [USearch](https://github.com/unum-cloud/usearch) — Single-header HNSW and Cosine distance search library in C++11, optimized for AVX-512 and ARM SVE.
 * [FAISS](https://github.com/facebookresearch/faiss) — Facebook AI Research's foundational library for dense vector clustering and approximate nearest neighbor search at massive multi-million scale.
